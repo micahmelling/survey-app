@@ -15,16 +15,21 @@
     <div class="card mb-3 shadow-sm">
         <div class="card-body" id="q1">
             <form hx-post="{{ url_for('submit') }}" hx-target="#q1" hx-swap="outerHTML">
-                <label class="form-label">How satisfied are you with our service?</label>
-                <select class="form-select mb-3" name="answer" required>
-                    <option value="" disabled selected>Choose an option</option>
-                    <option value="Very Satisfied">Very Satisfied</option>
-                    <option value="Satisfied">Satisfied</option>
-                    <option value="Neutral">Neutral</option>
-                    <option value="Unsatisfied">Unsatisfied</option>
-                    <option value="Very Unsatisfied">Very Unsatisfied</option>
-                </select>
-                <input type="hidden" name="question" value="Service Satisfaction">
+                <label for="height" class="form-label">What is your height (in inches)?</label>
+                <input
+                    type="number"
+                    class="form-control mb-3"
+                    id="height"
+                    name="answer"
+                    placeholder="Enter your height"
+                    min="24"
+                    max="90"
+                    required>
+                <input type="hidden" name="question" value="What is your height (in inches)">
+                <input type="hidden" name="uid" value="q1-height">
+                <div class="invalid-feedback">
+                    Please enter a valid height (1–90 inches).
+                </div>
                 <button type="submit" class="btn btn-primary">Submit</button>
             </form>
         </div>
@@ -34,20 +39,70 @@
     <div class="card mb-3 shadow-sm">
         <div class="card-body" id="q2">
             <form hx-post="{{ url_for('submit') }}" hx-target="#q2" hx-swap="outerHTML">
-                <label class="form-label">Would you recommend us to a friend?</label>
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" name="answer" value="Yes" id="q2_yes" required>
-                    <label class="form-check-label" for="q2_yes">Yes</label>
+                <label for="weight" class="form-label">What is your weight?</label>
+                <input
+                    type="number"
+                    class="form-control mb-3"
+                    id="weight"
+                    name="answer"
+                    placeholder="Enter your weight"
+                    required>
+                <input type="hidden" name="question" value="What is your weight">
+                <input type="hidden" name="uid" value="q2-weight">
+                <div class="invalid-feedback">
+                    Please enter a valid weight.
                 </div>
-                <div class="form-check mb-3">
-                    <input class="form-check-input" type="radio" name="answer" value="No" id="q2_no">
-                    <label class="form-check-label" for="q2_no">No</label>
-                </div>
-                <input type="hidden" name="question" value="Recommendation">
                 <button type="submit" class="btn btn-primary">Submit</button>
             </form>
         </div>
     </div>
+
+    <!-- Question 3 -->
+    <div class="card mb-3 shadow-sm">
+        <div class="card-body" id="q3">
+            <form hx-post="{{ url_for('submit') }}" hx-target="#q3" hx-swap="outerHTML">
+                <label for="age" class="form-label">What is your age (in years)?</label>
+                <input
+                    type="number"
+                    class="form-control mb-3"
+                    id="age"
+                    name="answer"
+                    min="40"
+                    max="100"
+                    placeholder="Enter your weight"
+                    required>
+                <input type="hidden" name="question" value="What is your age (in years)">
+                <input type="hidden" name="uid" value="q3-age">
+                <div class="invalid-feedback">
+                    Please enter a valid weight.
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="card mb-3 shadow-sm">
+        <div class="card-body" id="q4">
+            <form hx-post="{{ url_for('submit') }}" hx-target="#q4" hx-swap="outerHTML">
+                <label for="worth" class="form-label">What is your net worth (in USD)?</label>
+                <input
+                    type="number"
+                    class="form-control mb-3"
+                    id="worth"
+                    name="answer"
+                    placeholder="Enter your weight"
+                    required>
+                <input type="hidden" name="question" value="What is your net worth (in USD)">
+                <input type="hidden" name="uid" value="q4-worth">
+                <div class="invalid-feedback">
+                    Please enter a valid weight.
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+    </div>
+
 
 </div>
 

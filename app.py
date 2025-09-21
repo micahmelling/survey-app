@@ -56,13 +56,14 @@ def home():
 def submit():
     question = request.form.get("question")
     answer = request.form.get("answer")
+    question_uid = request.form.get("uid")
 
     conn = sqlite3.connect("survey.db")
     cursor = conn.cursor()
     cursor.execute("""
-    INSERT INTO survey_responses (answer, question, session_uid, username)
-    VALUES (?, ?, ?, ?)
-    """, (answer, question, session['uid'], session['username']))
+    INSERT INTO survey_responses (answer, question, session_uid, username, question_uid)
+    VALUES (?, ?, ?, ?, ?)
+    """, (answer, question, session['uid'], session['username'], question_uid))
     conn.commit()
     conn.close()
 
@@ -72,16 +73,11 @@ def submit():
 if __name__ == "__main__":
     app.run()
 
-    # TODO: build out specific questions for the project
-    # demo: age, gender
-    # health: height, weight (calculate bmi on the backend)
-    # financial: net worth, current income
-
-    # TODO: improve logging of answers to help with ML modeling (question_uid)
     # TODO: we want to render previous answers to questions for the user
 
     # TODO: hook up authentication to a database table if we want
     # TODO: mock machine learning service that takes answers and renders a prediction
 
     # TODO: add deployment files (Dockerfile, etc)
+    # TODO: readme and other documentation
     # TODO: mock a zappa deployment
