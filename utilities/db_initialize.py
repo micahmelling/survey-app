@@ -12,7 +12,8 @@ CREATE TABLE IF NOT EXISTS survey_responses (
     answer VARCHAR(255),
     question VARCHAR(255),
     session_uid VARCHAR(255),
-    username VARCHAR(255)
+    username VARCHAR(255),
+    question_uid VARCHAR(255) NOT NULL DEFAULT 'unknown'
 )
 """)
 
